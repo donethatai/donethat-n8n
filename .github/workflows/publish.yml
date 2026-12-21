@@ -1,6 +1,6 @@
-# Publish to npm on version tag push (e.g. 0.3.0). Provenance is signed via
-# GitHub's OIDC token; requires npm Trusted Publisher set on npmjs.com with
-# this repo + workflow filename, or NPM_TOKEN in repo secrets as a fallback.
+# Publish to npm on version tag push (e.g. 0.3.0) with npm trusted publishing:
+# npm accepts GitHub's OIDC token for this repo and workflow file, so no publish
+# token is stored anywhere. Provenance is signed with the same token.
 # Triggered by `npm run release` (local), which tags and pushes.
 
 name: Publish
@@ -41,11 +41,7 @@ jobs:
         run: npm ci
 
       - name: Release
-        run: |
-          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          npm run release
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm run release
 
       - name: Scan published version
         # Same scanner n8n's Creator Portal runs. Confirms provenance is signed
