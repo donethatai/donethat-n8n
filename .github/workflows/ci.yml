@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: "22"
           cache: npm
+      - uses: donethatai/.github/.github/actions/safe-chain@main
       - run: npm ci
       - run: npm run lint
       - run: npm test -- --coverage
