@@ -64,6 +64,7 @@ npx @n8n/scan-community-package n8n-nodes-donethat
 
 Codex reviews every pull request. This package runs inside customers' n8n with their DoneThat API key, so treat these as P1 or higher:
 
+- A vulnerability in any OWASP Top 10 class in the changed code (for example broken access control, injection, SSRF, unsafe configuration), or a new or changed workflow file that could expose CI secrets or run untrusted code.
 - A secret, API key, token or password in the diff, a test fixture, a log line or command output.
 - A new dependency or an unpinned version: anything in `dependencies` (must stay empty), a new dev dependency without a reason, a `package-lock.json` change that `package.json` doesn't explain, `@latest` in a new command, or a new third-party GitHub Action not pinned to a full commit SHA.
 - The API key, request headers or customer data (reports, messages, projects, search results) logged, put in error messages, or sent anywhere but the configured DoneThat base URL.
