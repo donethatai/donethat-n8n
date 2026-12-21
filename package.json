@@ -60,7 +60,7 @@
     "n8n-workflow": "*"
   },
   "devDependencies": {
-    "@n8n/node-cli": "^0.57.5",
+    "@n8n/node-cli": "^1.7.3",
     "@types/node": "^25.9.0",
     "eslint": "^9.39.0",
     "n8n-workflow": "^2.50.14",
